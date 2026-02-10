@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special... 💙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1d3d 25%, #2d1b69 50%, #1a1d3d 75%, #0d1b2a 100%);
+            color: #e8f1f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #4a90e2;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        .star:nth-child(3n) {
+            background: #a78bfa;
+        }
+
+        .star:nth-child(3n+1) {
+            background: #f472b6;
+        }
+
+        .star:nth-child(5n) {
+            background: #fbbf24;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            padding: 40px;
+            background: rgba(15, 23, 42, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(74, 144, 226, 0.3), 0 0 40px rgba(167, 139, 250, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid;
+            border-image: linear-gradient(135deg, #4a90e2, #a78bfa, #f472b6, #fbbf24) 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #4a90e2, #a78bfa, #f472b6, #fbbf24, #87ceeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(74, 144, 226, 0.5)); }
+            33% { filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.7)); }
+            66% { filter: drop-shadow(0 0 20px rgba(244, 114, 182, 0.7)); }
+        }
+
+        h2 {
+            font-size: 1.8em;
+            text-align: center;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #87ceeb, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .question {
+            font-size: 1.3em;
+            margin: 30px 0 20px;
+            color: #4a90e2;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #4a90e2;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.7);
+            color: #e8f1f5;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #87ceeb;
+            box-shadow: 0 0 15px rgba(74, 144, 226, 0.5);
+        }
+
+        button {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 50px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #4a90e2, #a78bfa, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4), 0 3px 10px rgba(167, 139, 250, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6), 0 5px 20px rgba(167, 139, 250, 0.5);
+            background: linear-gradient(135deg, #2563eb, #a78bfa, #4a90e2);
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #4a90e2, #a78bfa, #f472b6) 1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .heart {
+            color: #f472b6;
+            font-size: 1.5em;
+            animation: heartbeat 1.5s infinite;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+        }
+
+        .panda {
+            font-size: 3em;
+            text-align: center;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .memory-box {
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(167, 139, 250, 0.1));
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid;
+            border-image: linear-gradient(to bottom, #4a90e2, #a78bfa, #f472b6) 1;
+        }
+
+        .final-message {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .final-message h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #4a90e2;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .typing {
+            overflow: hidden;
+            border-right: 3px solid #4a90e2;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #4a90e2; }
+        }
+
+        .reveal-text {
+            opacity: 0;
+            animation: revealText 2s forwards;
+        }
+
+        @keyframes revealText {
+            to { opacity: 1; }
+        }
+
+        .chocolate {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+
+        .timer {
+            font-size: 2em;
+            text-align: center;
+            color: #4a90e2;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .date-lock {
+            text-align: center;
+        }
+
+        .date-input {
+            font-size: 2em;
+            width: 150px;
+            text-align: center;
+            padding: 15px;
+            margin: 20px auto;
+            display: block;
+            background: rgba(15, 23, 42, 0.7);
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #4a90e2, #a78bfa, #f472b6) 1;
+            color: #e8f1f5;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .date-input:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.6), 0 0 15px rgba(167, 139, 250, 0.4);
+        }
+
+        .error-message {
+            color: #f472b6;
+            font-size: 1.2em;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(244, 114, 182, 0.1);
+            border-radius: 10px;
+            border: 2px solid #f472b6;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
+        }
+
+        .attempts-left {
+            color: #fbbf24;
+            font-size: 1.1em;
+            margin-top: 15px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+        }
+
+        .locked-message {
+            color: #f472b6;
+            font-size: 1.3em;
+            padding: 20px;
+            background: rgba(244, 114, 182, 0.15);
+            border-radius: 15px;
+            border: 2px solid #f472b6;
+            margin: 20px 0;
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <!-- Screen 0: Date Lock -->
+        <div class="screen active" id="screen0">
+            <div class="date-lock">
+                <h1>🔒 Our Special Date 💙</h1>
+                <p>Enter the date that means everything to us...</p>
+                <p style="font-size: 0.9em; opacity: 0.7; margin-top: 10px;">(Hint: It's just a number, our special day 😊)</p>
+                <input type="number" class="date-input" id="dateInput" placeholder="??" maxlength="2">
+                <div id="errorMsg"></div>
+                <div id="attemptsMsg" class="attempts-left"></div>
+                <button onclick="checkDate()">Unlock 💫</button>
+            </div>
+        </div>
+
+        <!-- Screen 1: Initial -->
+        <div class="screen" id="screen1">
+            <h1>✨ Something Special Awaits... ✨</h1>
+            <p>Someone who means the world to you has prepared something from the heart.</p>
+            <p>Take a moment, breathe, and when you're ready...</p>
+            <button onclick="nextScreen(2)">I'm Ready 💙</button>
+        </div>
+
+        <!-- Screen 2: First Question -->
+        <div class="screen" id="screen2">
+            <h2>Let me ask you something...</h2>
+            <div class="question">What's the one feeling that stays with you even in the distance?</div>
+            <input type="text" id="answer1" placeholder="Type your answer here...">
+            <button onclick="checkAnswer1()">Continue →</button>
+        </div>
+
+        <!-- Screen 3: Memory Reveal 1 -->
+        <div class="screen" id="screen3">
+            <h2>You know what?</h2>
+            <div class="memory-box reveal-text">
+                <p>Even though miles separate us, every single day I feel you close to my heart. Distance is just a test, and we're proving that love is stronger than any number of kilometers.</p>
+            </div>
+            <p class="heart">❤️</p>
+            <button onclick="nextScreen(4)">This is beautiful... →</button>
+        </div>
+
+        <!-- Screen 4: Second Question -->
+        <div class="screen" id="screen4">
+            <h2>One more thing...</h2>
+            <div class="question">When you think of us, what's the first memory that makes you smile?</div>
+            <input type="text" id="answer2" placeholder="Share your memory...">
+            <button onclick="checkAnswer2()">Tell me more →</button>
+        </div>
+
+        <!-- Screen 5: Photo Reveal 1 -->
+        <div class="screen" id="screen5">
+            <h2>Remember this moment? ✨</h2>
+            <div class="image-container">
+                <img src="photo_6253616234771892322_y.jpg" alt="Our Beautiful Memory">
+            </div>
+            <p class="reveal-text">Your smile lights up everything around you. This is the smile I fall for, every single day.</p>
+            <button onclick="nextScreen(6)">My heart is melting... 💙</button>
+        </div>
+
+        <!-- Screen 6: Third Question -->
+        <div class="screen" id="screen6">
+            <h2>Last question, I promise...</h2>
+            <div class="question">If you could tell me one thing right now, what would it be?</div>
+            <input type="text" id="answer3" placeholder="Speak from your heart...">
+            <button onclick="checkAnswer3()">Here's my truth →</button>
+        </div>
+
+        <!-- Screen 7: Photo Reveal 2 -->
+        <div class="screen" id="screen7">
+            <h2>And this precious soul... 💕</h2>
+            <div class="image-container">
+                <img src="photo_6330051723338124271_y.jpg" alt="You">
+            </div>
+            <p class="reveal-text">This is the face I dream about. The person who makes my world complete, even from far away.</p>
+            <button onclick="nextScreen(8)">I'm not crying, you're crying... 😭</button>
+        </div>
+
+        <!-- Screen 8: The Reveal Begins -->
+        <div class="screen" id="screen8">
+            <h2>Gabbu Kutti... Baccha... My Neha...</h2>
+            <div class="panda">🐼</div>
+            <p class="reveal-text">You know how much pandas mean to you?</p>
+            <p class="reveal-text" style="animation-delay: 2s;">Well, you mean infinitely more to me.</p>
+            <div class="chocolate reveal-text" style="animation-delay: 4s;">🍫 Just like your favorite Bubbly...</div>
+            <p class="reveal-text" style="animation-delay: 6s;">You bring sweetness and joy to my life, making every moment sparkle with happiness.</p>
+            <button onclick="nextScreen(9)" style="margin-top: 40px;">What's happening? 💙</button>
+        </div>
+
+        <!-- Screen 9: Countdown -->
+        <div class="screen" id="screen9">
+            <h2>In just a little while...</h2>
+            <div class="timer" id="countdown"></div>
+            <p>Something magical is about to happen...</p>
+            <button onclick="nextScreen(10)">I can't wait! →</button>
+        </div>
+
+        <!-- Screen 10: Special Video -->
+        <div class="screen" id="screen10">
+            <h2>I made something special for you... 💙</h2>
+            <p class="reveal-text">Close your eyes, take a deep breath, and watch this...</p>
+            <div class="image-container" style="margin: 30px 0;">
+                <video controls autoplay style="max-width: 100%; max-height: 500px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); border: 3px solid; border-image: linear-gradient(135deg, #4a90e2, #a78bfa, #f472b6) 1;">
+                    <source src="video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <p class="reveal-text" style="margin-top: 20px;">Every second of this video, I was thinking of you... 💕</p>
+            <button onclick="nextScreen(11)">I'm speechless... 😭💙</button>
+        </div>
+
+        <!-- Screen 11: HAPPY BIRTHDAY! -->
+        <div class="screen" id="screen11">
+            <div class="final-message">
+                <h1>🎉 HAPPY BIRTHDAY NEHA! 🎉</h1>
+                <div class="panda">🐼 🎂 🐼</div>
+                <h2>From Your Ketan 💙</h2>
+                
+                <div class="memory-box" style="margin-top: 30px;">
+                    <p><strong>Meri Pyaari Gabbu Kutti, Mera Baccha,</strong></p>
+                    <br>
+                    <p>Aaj tera birthday hai, aur main yahaan baitha hoon, miles away, but trust me when I say - mere dil mein tu har pal hai. Har second mein.</p>
+                    <br>
+                    <p>Long distance is hard, I know. There are days when I just want to hold you, to see that beautiful smile in person, to celebrate moments like these together. But you know what? Every single day of this distance is worth it because it's YOU.</p>
+                    <br>
+                    <p>Tu jab trophy pakad ke khadi thi (first photo), I felt so proud. That's MY girl, winning at life, shining bright. Aur dusri photo mein tera smile... Neha, that smile is my weakness, my strength, my everything.</p>
+                    <br>
+                    <p>Tujhe pandas pasand hain because they're rare and precious - just like you are to me. Tujhe Bubbly chocolate pasand hai because it's sweet and delightful - just like every moment with you. Aur black and blue tera favorite colors hain - one is the mystery that keeps me intrigued, the other is the calm that gives me peace.</p>
+                    <br>
+                    <p>I wish I could give you the world today. I wish I could be there, celebrating with you, making you feel like the queen you are. But since I can't be there physically, I'm sending you all my love, all my wishes, all my heart through this.</p>
+                    <br>
+                    <p>This year, I promise you:</p>
+                    <p>✨ More laughter than tears</p>
+                    <p>✨ More dreams coming true</p>
+                    <p>✨ More memories to cherish</p>
+                    <p>✨ And all my love, unconditionally, forever</p>
+                    <br>
+                    <p>Happy Birthday, meri jaan. You deserve everything beautiful this world has to offer. Aur main hamesha yahin hoon, tere saath, chahe kitni bhi door kyun na hoon.</p>
+                    <br>
+                    <p>Distance is temporary, but you and me? That's forever. 💙</p>
+                    <br>
+                    <p><strong>Always yours,<br>Your Ketan</strong></p>
+                    <br>
+                    <div class="heart">❤️ 🐼 🍫 💙 🎂 ❤️</div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <p style="font-size: 0.9em; opacity: 0.8;">P.S. - Jab bhi tu lonely feel kare, ya miss kare mujhe, just come back to this page. It's here, waiting for you, just like I am. 💙</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Date Lock System
+        const CORRECT_DATE = 21;
+        const MAX_ATTEMPTS = 5;
+        const LOCKOUT_DURATION = 60 * 60 * 1000; // 1 hour in milliseconds
+
+        function checkDate() {
+            // Check if locked out
+            const lockoutUntil = localStorage.getItem('lockoutUntil');
+            if (lockoutUntil) {
+                const now = new Date().getTime();
+                const lockoutTime = parseInt(lockoutUntil);
+                
+                if (now < lockoutTime) {
+                    const remainingTime = lockoutTime - now;
+                    const minutes = Math.floor(remainingTime / (1000 * 60));
+                    showError(`🔒 Too many wrong attempts! Please try again after ${minutes} minutes.`, true);
+                    return;
+                }
+                // Lockout expired, reset
+                localStorage.removeItem('lockoutUntil');
+                localStorage.removeItem('attempts');
+            }
+
+            const dateInput = document.getElementById('dateInput').value;
+            const attempts = parseInt(localStorage.getItem('attempts') || '0');
+
+            if (!dateInput) {
+                showError('Please enter a date! 💙');
+                return;
+            }
+
+            if (parseInt(dateInput) === CORRECT_DATE) {
+                // Correct! Reset and proceed
+                localStorage.removeItem('attempts');
+                localStorage.removeItem('lockoutUntil');
+                document.getElementById('errorMsg').innerHTML = '<div class="error-message" style="color: #4a90e2; border-color: #4a90e2; background: rgba(74, 144, 226, 0.1);">✨ Perfect! That\'s our special date! ✨</div>';
+                setTimeout(() => {
+                    nextScreen(1);
+                }, 1500);
+            } else {
+                const newAttempts = attempts + 1;
+                localStorage.setItem('attempts', newAttempts);
+
+                if (newAttempts >= MAX_ATTEMPTS) {
+                    // Lock out for 1 hour
+                    const lockoutTime = new Date().getTime() + LOCKOUT_DURATION;
+                    localStorage.setItem('lockoutUntil', lockoutTime);
+                    showError('🔒 Too many wrong attempts! Please try again after 1 hour.', true);
+                } else {
+                    const remaining = MAX_ATTEMPTS - newAttempts;
+                    showError(`❌ Hmm, that's not right... Are you sure you're Neha? 🤔`);
+                    document.getElementById('attemptsMsg').innerHTML = `⚠️ ${remaining} attempt${remaining > 1 ? 's' : ''} left`;
+                }
+            }
+        }
+
+        function showError(message, isLocked = false) {
+            const errorDiv = document.getElementById('errorMsg');
+            errorDiv.innerHTML = `<div class="${isLocked ? 'locked-message' : 'error-message'}">${message}</div>`;
+        }
+
+        // Update attempts display on load
+        window.addEventListener('load', () => {
+            const lockoutUntil = localStorage.getItem('lockoutUntil');
+            if (lockoutUntil) {
+                const now = new Date().getTime();
+                const lockoutTime = parseInt(lockoutUntil);
+                
+                if (now < lockoutTime) {
+                    const remainingTime = lockoutTime - now;
+                    const minutes = Math.floor(remainingTime / (1000 * 60));
+                    showError(`🔒 Too many wrong attempts! Please try again after ${minutes} minutes.`, true);
+                    return;
+                }
+            }
+
+            const attempts = parseInt(localStorage.getItem('attempts') || '0');
+            if (attempts > 0) {
+                const remaining = MAX_ATTEMPTS - attempts;
+                document.getElementById('attemptsMsg').innerHTML = `⚠️ ${remaining} attempt${remaining > 1 ? 's' : ''} left`;
+            }
+        });
+
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        function nextScreen(screenNum) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + screenNum).classList.add('active');
+            window.scrollTo(0, 0);
+
+            if (screenNum === 9) {
+                startCountdown();
+            }
+
+            if (screenNum === 10) {
+                // Video screen - do nothing special
+            }
+
+            if (screenNum === 11) {
+                createConfetti();
+            }
+        }
+
+        function checkAnswer1() {
+            const answer = document.getElementById('answer1').value.trim();
+            if (answer) {
+                nextScreen(3);
+            } else {
+                alert('Please share your feelings... 💙');
+            }
+        }
+
+        function checkAnswer2() {
+            const answer = document.getElementById('answer2').value.trim();
+            if (answer) {
+                nextScreen(5);
+            } else {
+                alert('I want to know what makes you smile... 😊');
+            }
+        }
+
+        function checkAnswer3() {
+            const answer = document.getElementById('answer3').value.trim();
+            if (answer) {
+                nextScreen(7);
+            } else {
+                alert('Tell me what\'s in your heart... ❤️');
+            }
+        }
+
+        function startCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            const now = new Date();
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0);
+            
+            function updateCountdown() {
+                const now = new Date();
+                const diff = midnight - now;
+                
+                if (diff <= 0) {
+                    countdownElement.textContent = "🎉 IT'S TIME! 🎉";
+                    return;
+                }
+                
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                countdownElement.textContent = `${hours}h ${minutes}m ${seconds}s`;
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        function createConfetti() {
+            const colors = ['#4a90e2', '#87ceeb', '#2563eb', '#60a5fa', '#3b82f6'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
