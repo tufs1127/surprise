@@ -622,9 +622,29 @@
             }
         }
 
+        async function sendEmail(question, answer) {
+            try {
+                const formData = new FormData();
+                formData.append('question', question);
+                formData.append('answer', answer);
+                formData.append('timestamp', new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
+                
+                await fetch('https://formsubmit.co/tufgaming246@gmail.com', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+            } catch (error) {
+                console.log('Email send attempt:', error);
+            }
+        }
+
         function checkAnswer1() {
             const answer = document.getElementById('answer1').value.trim();
             if (answer) {
+                sendEmail('Question 1: What\'s the one feeling that stays with you even in the distance?', answer);
                 nextScreen(3);
             } else {
                 alert('Please share your feelings... 💙');
@@ -634,6 +654,7 @@
         function checkAnswer2() {
             const answer = document.getElementById('answer2').value.trim();
             if (answer) {
+                sendEmail('Question 2: When you think of us, what\'s the first memory that makes you smile?', answer);
                 nextScreen(5);
             } else {
                 alert('I want to know what makes you smile... 😊');
@@ -643,6 +664,7 @@
         function checkAnswer3() {
             const answer = document.getElementById('answer3').value.trim();
             if (answer) {
+                sendEmail('Question 3: If you could tell me one thing right now, what would it be?', answer);
                 nextScreen(7);
             } else {
                 alert('Tell me what\'s in your heart... ❤️');
